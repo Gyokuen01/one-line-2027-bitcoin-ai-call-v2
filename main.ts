@@ -24,6 +24,14 @@ if (PREDICTION.includes("\n") || PREDICTION.trim() !== PREDICTION) {
   throw new Error("prediction must be a single line with no padding");
 }
 
+// Content gate, mirrored locally: the call must name Bitcoin, AI, and
+// the year 2027, or it is not an answer to this competition at all.
+for (const required of ["Bitcoin", "AI", "2027"]) {
+  if (!PREDICTION.includes(required)) {
+    throw new Error(`prediction must mention ${required}`);
+  }
+}
+
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(outputFile, PREDICTION, "utf8");
 console.log(PREDICTION);
